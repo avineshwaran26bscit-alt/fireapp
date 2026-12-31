@@ -323,5 +323,35 @@ abstract final class FireWiseData {
       correctIndex: 1,
       explanation: 'Stopping, dropping to the ground, covering your face, and rolling starves the flames of oxygen.',
     ),
+    QuizQuestion(
+      question: 'What three elements make up the Fire Triangle?',
+      options: ['Water, smoke, and ash', 'Heat, fuel, and oxygen', 'Wood, gas, and electricity', 'Air, carbon, and spark'],
+      correctIndex: 1,
+      explanation: 'Removing any one of Heat, Fuel, or Oxygen extinguishes a fire.',
+    ),
+    QuizQuestion(
+      question: 'What should you do if a closed door feels hot during a fire?',
+      options: ['Open it quickly', 'Kick it down', 'Do not open it; use another exit', 'Pour water on the handle'],
+      correctIndex: 2,
+      explanation: 'A hot door means fire is likely on the other side. Opening it can let flames and toxic smoke rush in.',
+    ),
+    QuizQuestion(
+      question: 'How often should you test your home smoke alarms?',
+      options: ['Once every 5 years', 'Once a month', 'Only after a fire', 'Never'],
+      correctIndex: 1,
+      explanation: 'Testing smoke alarms monthly and replacing batteries yearly ensures they warn you in time.',
+    ),
+    QuizQuestion(
+      question: 'What does the "R" in the R.A.C.E. emergency response stand for?',
+      options: ['Run away', 'Rescue anyone in immediate danger if safe', 'Record a video', 'Reset the breaker'],
+      correctIndex: 1,
+      explanation: 'R.A.C.E. stands for Rescue, Alarm, Contain, and Evacuate/Extinguish.',
+    ),
+    QuizQuestion(
+      question: 'When should you evacuate instead of attempting to fight a fire?',
+      options: ['When the fire is spreading quickly or blocks your exit', 'When you have no smoke', 'Only after finishing your meal', 'When you have an ABC extinguisher'],
+      correctIndex: 0,
+      explanation: 'Always evacuate immediately if the fire is large, spreading, producing thick smoke, or blocking your exit.',
+    ),
   ];
 }

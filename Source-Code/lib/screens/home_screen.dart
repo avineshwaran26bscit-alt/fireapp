@@ -245,7 +245,7 @@ class HomeScreen extends StatelessWidget {
             icon: Icons.school_rounded,
             iconBg: AppTheme.darkNavy,
             title: 'Fire Safety Quiz',
-            subtitle: 'Test your knowledge with 5 instant-feedback questions',
+            subtitle: 'Test your knowledge with 10 instant-feedback questions',
             onTap: () => onNavigate(4),
           ),
         ],
