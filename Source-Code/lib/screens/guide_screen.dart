@@ -154,9 +154,33 @@ class GuideScreen extends StatelessWidget {
                 Icon(Icons.menu_book_rounded, color: AppTheme.fireRed, size: 30),
                 SizedBox(width: 12),
                 Expanded(
-                  child: Text(
-                    'All FireWise educational guides, diagrams, checklists, and emergency resources in one place.',
-                    style: TextStyle(color: AppTheme.pureWhite, height: 1.35),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'All FireWise educational guides, diagrams, checklists, and emergency resources in one place.',
+                        style: TextStyle(color: AppTheme.pureWhite, height: 1.35),
+                      ),
+                      SizedBox(height: 8),
+                      Row(
+                        children: [
+                          Icon(
+                            Icons.offline_pin_rounded,
+                            color: AppTheme.safeGreen,
+                            size: 16,
+                          ),
+                          SizedBox(width: 6),
+                          Text(
+                            'Available 100% offline — no internet required',
+                            style: TextStyle(
+                              color: AppTheme.safeGreen,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
                   ),
                 ),
               ],
