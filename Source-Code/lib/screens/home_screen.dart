@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/fire_wise_data.dart';
 import '../theme/app_theme.dart';
 import 'learning_modules_screen.dart';
+import 'profile_screen.dart';
 import 'reminders_screen.dart';
 import 'video_learning_screen.dart';
 
@@ -13,12 +14,18 @@ class HomeScreen extends StatelessWidget {
     required this.completedChecklistCount,
     required this.totalChecklistCount,
     required this.bestQuizScore,
+    required this.userName,
+    required this.userEmail,
+    required this.onLogout,
   });
 
   final ValueChanged<int> onNavigate;
   final int completedChecklistCount;
   final int totalChecklistCount;
   final int bestQuizScore;
+  final String userName;
+  final String userEmail;
+  final VoidCallback onLogout;
 
   @override
   Widget build(BuildContext context) {
@@ -78,6 +85,26 @@ class HomeScreen extends StatelessWidget {
                             ),
                           ),
                         ],
+                      ),
+                    ),
+                    IconButton(
+                      tooltip: 'Profile',
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => ProfileScreen(
+                            name: userName,
+                            email: userEmail,
+                            bestQuizScore: bestQuizScore,
+                            completedChecklist: completedChecklistCount,
+                            totalChecklist: totalChecklistCount,
+                            onLogout: onLogout,
+                          ),
+                        ),
+                      ),
+                      icon: const Icon(
+                        Icons.account_circle_rounded,
+                        color: AppTheme.pureWhite,
+                        size: 32,
                       ),
                     ),
                   ],

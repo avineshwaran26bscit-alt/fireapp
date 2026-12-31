@@ -32,6 +32,8 @@ class _FireWiseAppState extends State<FireWiseApp> {
   int _selectedIndex = 0;
   Set<String> _checkedIds = {};
   int _bestQuizScore = 0;
+  String _userName = '';
+  String _userEmail = '';
 
   @override
   void initState() {
@@ -49,6 +51,8 @@ class _FireWiseAppState extends State<FireWiseApp> {
       _checkedIds = savedChecklist.toSet();
       _bestQuizScore = savedBest;
       if (user.email != null) {
+        _userEmail = user.email!;
+        _userName = user.name ?? 'FireWise User';
         _stage = _AuthStage.authenticated;
       }
     });
@@ -72,7 +76,21 @@ class _FireWiseAppState extends State<FireWiseApp> {
   }
 
   void _onAuthenticated(String email, String name) {
-    setState(() => _stage = _AuthStage.authenticated);
+    setState(() {
+      _userEmail = email;
+      _userName = name;
+      _stage = _AuthStage.authenticated;
+    });
+  }
+
+  Future<void> _logout() async {
+    await _authService.logout();
+    if (!mounted) return;
+    setState(() {
+      _userEmail = '';
+      _userName = '';
+      _stage = _AuthStage.login;
+    });
   }
 
   @override
@@ -83,6 +101,9 @@ class _FireWiseAppState extends State<FireWiseApp> {
         completedChecklistCount: _checkedIds.length,
         totalChecklistCount: FireWiseData.preventionChecklist.length,
         bestQuizScore: _bestQuizScore,
+        userName: _userName,
+        userEmail: _userEmail,
+        onLogout: _logout,
       ),
       const ExtinguishersScreen(),
       PreventionScreen(
