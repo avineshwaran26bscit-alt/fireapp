@@ -5,10 +5,15 @@ import 'models/fire_wise_data.dart';
 import 'screens/emergency_screen.dart';
 import 'screens/extinguishers_screen.dart';
 import 'screens/home_screen.dart';
+import 'screens/login_screen.dart';
 import 'screens/prevention_screen.dart';
 import 'screens/quiz_screen.dart';
+import 'screens/register_screen.dart';
 import 'screens/welcome_screen.dart';
+import 'services/auth_service.dart';
 import 'theme/app_theme.dart';
+
+enum _AuthStage { welcome, login, register, authenticated }
 
 class FireWiseApp extends StatefulWidget {
   const FireWiseApp({super.key});
@@ -21,7 +26,9 @@ class _FireWiseAppState extends State<FireWiseApp> {
   static const _checklistKey = 'fire_wise_checklist';
   static const _bestScoreKey = 'fire_wise_best_score';
 
-  bool _showWelcome = true;
+  final AuthService _authService = AuthService();
+
+  _AuthStage _stage = _AuthStage.welcome;
   int _selectedIndex = 0;
   Set<String> _checkedIds = {};
   int _bestQuizScore = 0;
@@ -36,10 +43,14 @@ class _FireWiseAppState extends State<FireWiseApp> {
     final prefs = await SharedPreferences.getInstance();
     final savedChecklist = prefs.getStringList(_checklistKey) ?? const [];
     final savedBest = prefs.getInt(_bestScoreKey) ?? 0;
+    final user = await _authService.currentUser();
     if (!mounted) return;
     setState(() {
       _checkedIds = savedChecklist.toSet();
       _bestQuizScore = savedBest;
+      if (user.email != null) {
+        _stage = _AuthStage.authenticated;
+      }
     });
   }
 
@@ -58,6 +69,10 @@ class _FireWiseAppState extends State<FireWiseApp> {
     setState(() => _bestQuizScore = score);
     final prefs = await SharedPreferences.getInstance();
     await prefs.setInt(_bestScoreKey, score);
+  }
+
+  void _onAuthenticated(String email, String name) {
+    setState(() => _stage = _AuthStage.authenticated);
   }
 
   @override
@@ -81,50 +96,63 @@ class _FireWiseAppState extends State<FireWiseApp> {
       ),
     ];
 
+    final Widget homeWidget = switch (_stage) {
+      _AuthStage.welcome => WelcomeScreen(
+          onGetStarted: () => setState(() => _stage = _AuthStage.login),
+        ),
+      _AuthStage.login => LoginScreen(
+          authService: _authService,
+          onAuthenticated: _onAuthenticated,
+          onGoToRegister: () => setState(() => _stage = _AuthStage.register),
+        ),
+      _AuthStage.register => RegisterScreen(
+          authService: _authService,
+          onAuthenticated: _onAuthenticated,
+          onGoToLogin: () => setState(() => _stage = _AuthStage.login),
+        ),
+      _AuthStage.authenticated => Scaffold(
+          body: IndexedStack(index: _selectedIndex, children: destinations),
+          bottomNavigationBar: NavigationBar(
+            selectedIndex: _selectedIndex,
+            onDestinationSelected: (index) => setState(() => _selectedIndex = index),
+            destinations: const [
+              NavigationDestination(
+                icon: Icon(Icons.home_outlined),
+                selectedIcon: Icon(Icons.home_rounded),
+                label: 'Home',
+              ),
+              NavigationDestination(
+                icon: Icon(Icons.fire_extinguisher_outlined),
+                selectedIcon: Icon(Icons.fire_extinguisher_rounded),
+                label: 'Extinguish',
+              ),
+              NavigationDestination(
+                icon: Icon(Icons.shield_outlined),
+                selectedIcon: Icon(Icons.shield_rounded),
+                label: 'Prevent',
+              ),
+              NavigationDestination(
+                icon: Icon(Icons.emergency_outlined),
+                selectedIcon: Icon(Icons.emergency_rounded),
+                label: 'Emergency',
+              ),
+              NavigationDestination(
+                icon: Icon(Icons.quiz_outlined),
+                selectedIcon: Icon(Icons.quiz_rounded),
+                label: 'Quiz',
+              ),
+            ],
+          ),
+        ),
+    };
+
     return MaterialApp(
-      title: 'Fire Wise',
+      title: 'FireWise',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: ThemeMode.system,
-      home: _showWelcome
-          ? WelcomeScreen(
-              onGetStarted: () => setState(() => _showWelcome = false),
-            )
-          : Scaffold(
-              body: IndexedStack(index: _selectedIndex, children: destinations),
-        bottomNavigationBar: NavigationBar(
-          selectedIndex: _selectedIndex,
-          onDestinationSelected: (index) => setState(() => _selectedIndex = index),
-          destinations: const [
-            NavigationDestination(
-              icon: Icon(Icons.home_outlined),
-              selectedIcon: Icon(Icons.home),
-              label: 'Home',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.fire_extinguisher_outlined),
-              selectedIcon: Icon(Icons.fire_extinguisher),
-              label: 'Extinguish',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.shield_outlined),
-              selectedIcon: Icon(Icons.shield),
-              label: 'Prevent',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.emergency_outlined),
-              selectedIcon: Icon(Icons.emergency),
-              label: 'Emergency',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.quiz_outlined),
-              selectedIcon: Icon(Icons.quiz),
-              label: 'Quiz',
-            ),
-          ],
-        ),
-      ),
+      home: homeWidget,
     );
   }
 }
