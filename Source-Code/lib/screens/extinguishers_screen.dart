@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/fire_wise_data.dart';
 import '../theme/app_theme.dart';
+import 'extinguisher_parts_screen.dart';
 import 'fire_classes_screen.dart';
 
 class ExtinguishersScreen extends StatefulWidget {
@@ -32,6 +33,19 @@ class _ExtinguishersScreenState extends State<ExtinguishersScreen> {
               ),
               icon: const Icon(Icons.table_chart_outlined),
               label: const Text('Open Fire Classes & Compatibility Chart'),
+            ),
+          ),
+          const SizedBox(height: 8),
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton.icon(
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => const ExtinguisherPartsScreen(),
+                ),
+              ),
+              icon: const Icon(Icons.architecture_rounded),
+              label: const Text('View Labeled Extinguisher Parts Diagram'),
             ),
           ),
           const SizedBox(height: 14),
