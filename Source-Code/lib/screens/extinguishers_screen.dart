@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../models/fire_wise_data.dart';
+import '../theme/app_theme.dart';
 
 class ExtinguishersScreen extends StatefulWidget {
   const ExtinguishersScreen({super.key});
@@ -18,14 +19,119 @@ class _ExtinguishersScreenState extends State<ExtinguishersScreen> {
     final pass = FireWiseData.passSteps;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Extinguishers & Fire Classes')),
+      appBar: AppBar(title: const Text('Fire Extinguisher Guide')),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
         children: [
+          Text(
+            'Types of Fire Extinguishers',
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
+          ),
+          const SizedBox(height: 8),
+          ...FireWiseData.extinguisherTypes.map(
+            (type) => Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Illustrated Extinguisher Cylinder
+                      Container(
+                        width: 68,
+                        height: 98,
+                        padding: const EdgeInsets.all(6),
+                        decoration: BoxDecoration(
+                          color: AppTheme.offWhite,
+                          borderRadius: BorderRadius.circular(14),
+                          border: Border.all(color: AppTheme.slateBorder),
+                        ),
+                        child: CustomPaint(
+                          painter: _ExtinguisherPainter(
+                            bandColor: type.bandColor,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Wrap(
+                              spacing: 6,
+                              runSpacing: 4,
+                              crossAxisAlignment: WrapCrossAlignment.center,
+                              children: [
+                                Text(
+                                  type.name,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .titleSmall
+                                      ?.copyWith(fontWeight: FontWeight.w800),
+                                ),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 7,
+                                    vertical: 2,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: type.bandColor,
+                                    borderRadius: BorderRadius.circular(999),
+                                  ),
+                                  child: Text(
+                                    type.bandLabel,
+                                    style: TextStyle(
+                                      fontSize: 9,
+                                      fontWeight: FontWeight.w800,
+                                      color: type.bandColor.computeLuminance() > 0.55
+                                          ? AppTheme.darkNavy
+                                          : AppTheme.pureWhite,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              'Best for: ${type.bestFor}',
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w700,
+                                fontSize: 12,
+                                color: AppTheme.darkNavy,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              'Uses: ${type.uses}',
+                              style: const TextStyle(fontSize: 12.5, height: 1.3),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              'Limitations: ${type.limitations}',
+                              style: const TextStyle(
+                                fontSize: 12.5,
+                                height: 1.3,
+                                color: AppTheme.fireRedDark,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
           Text(
             'The P.A.S.S. Technique',
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w800,
                 ),
           ),
           const SizedBox(height: 8),
@@ -45,7 +151,8 @@ class _ExtinguishersScreenState extends State<ExtinguishersScreen> {
                           child: ChoiceChip(
                             showCheckmark: false,
                             selected: selected,
-                            onSelected: (_) => setState(() => _activePassStep = index),
+                            onSelected: (_) =>
+                                setState(() => _activePassStep = index),
                             label: Center(
                               child: Text(
                                 step.letter,
@@ -74,16 +181,18 @@ class _ExtinguishersScreenState extends State<ExtinguishersScreen> {
                           children: [
                             Text(
                               pass[_activePassStep].title,
-                              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                                    fontWeight: FontWeight.w700,
-                                  ),
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .titleMedium
+                                  ?.copyWith(fontWeight: FontWeight.w700),
                             ),
                             const SizedBox(height: 4),
                             Text(
                               pass[_activePassStep].description,
-                              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                    height: 1.4,
-                                  ),
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodyMedium
+                                  ?.copyWith(height: 1.4),
                             ),
                           ],
                         ),
@@ -105,7 +214,9 @@ class _ExtinguishersScreenState extends State<ExtinguishersScreen> {
                         onPressed: _activePassStep < pass.length - 1
                             ? () => setState(() => _activePassStep++)
                             : () => setState(() => _activePassStep = 0),
-                        child: Text(_activePassStep < pass.length - 1 ? 'Next' : 'Restart'),
+                        child: Text(
+                          _activePassStep < pass.length - 1 ? 'Next' : 'Restart',
+                        ),
                       ),
                     ],
                   ),
@@ -113,74 +224,84 @@ class _ExtinguishersScreenState extends State<ExtinguishersScreen> {
               ),
             ),
           ),
-          const SizedBox(height: 20),
-          Text(
-            'Fire Classes (A – K)',
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
-          ),
-          const SizedBox(height: 8),
-          ...FireWiseData.fireClasses.map(
-            (info) => Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          CircleAvatar(
-                            backgroundColor: info.color,
-                            foregroundColor: Colors.white,
-                            child: Text(
-                              info.code,
-                              style: const TextStyle(fontWeight: FontWeight.w800),
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  info.name,
-                                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                                        fontWeight: FontWeight.w700,
-                                      ),
-                                ),
-                                Text(
-                                  info.examples,
-                                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                        color: scheme.onSurfaceVariant,
-                                      ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          Icon(info.icon, color: info.color),
-                        ],
-                      ),
-                      const Divider(height: 20),
-                      Text(
-                        'Use: ${info.recommended}',
-                        style: const TextStyle(fontWeight: FontWeight.w600),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        info.avoid,
-                        style: TextStyle(color: scheme.error, fontSize: 13),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
         ],
       ),
     );
   }
+}
+
+class _ExtinguisherPainter extends CustomPainter {
+  const _ExtinguisherPainter({required this.bandColor});
+
+  final Color bandColor;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+
+    final bodyPaint = Paint()..color = AppTheme.fireRed;
+    final darkPaint = Paint()..color = AppTheme.darkNavy;
+    final bandPaint = Paint()..color = bandColor;
+    final shinePaint = Paint()..color = Colors.white.withValues(alpha: 0.28);
+
+    // Handle & valve
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(w * 0.36, h * 0.04, w * 0.28, h * 0.12),
+        const Radius.circular(3),
+      ),
+      darkPaint,
+    );
+    canvas.drawRect(Rect.fromLTWH(w * 0.22, h * 0.06, w * 0.16, h * 0.04), darkPaint);
+
+    // Nozzle hose
+    final hosePaint = Paint()
+      ..color = AppTheme.darkNavy
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 3.2
+      ..strokeCap = StrokeCap.round;
+    final hosePath = Path()
+      ..moveTo(w * 0.62, h * 0.1)
+      ..quadraticBezierTo(w * 0.9, h * 0.12, w * 0.86, h * 0.52);
+    canvas.drawPath(hosePath, hosePaint);
+
+    // Main red cylinder
+    final bodyRect = RRect.fromRectAndCorners(
+      Rect.fromLTWH(w * 0.22, h * 0.18, w * 0.52, h * 0.74),
+      topLeft: const Radius.circular(14),
+      topRight: const Radius.circular(14),
+      bottomLeft: const Radius.circular(6),
+      bottomRight: const Radius.circular(6),
+    );
+    canvas.drawRRect(bodyRect, bodyPaint);
+
+    // Color-coded identification band
+    canvas.drawRect(
+      Rect.fromLTWH(w * 0.22, h * 0.42, w * 0.52, h * 0.22),
+      bandPaint,
+    );
+
+    // Specular highlight stripe
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(w * 0.28, h * 0.24, w * 0.08, h * 0.6),
+        const Radius.circular(4),
+      ),
+      shinePaint,
+    );
+
+    // Base stand
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(w * 0.18, h * 0.9, w * 0.6, h * 0.07),
+        const Radius.circular(3),
+      ),
+      darkPaint,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _ExtinguisherPainter oldDelegate) =>
+      oldDelegate.bandColor != bandColor;
 }

@@ -34,6 +34,24 @@ class PassStep {
   });
 }
 
+class ExtinguisherTypeInfo {
+  final String name;
+  final String bandLabel;
+  final Color bandColor;
+  final String bestFor;
+  final String uses;
+  final String limitations;
+
+  const ExtinguisherTypeInfo({
+    required this.name,
+    required this.bandLabel,
+    required this.bandColor,
+    required this.bestFor,
+    required this.uses,
+    required this.limitations,
+  });
+}
+
 class PreventionItem {
   final String id;
   final String area;
@@ -151,6 +169,49 @@ abstract final class FireWiseData {
       title: 'Sweep Side to Side',
       description: 'Move the nozzle smoothly from side to side across the base until the fire is out.',
       icon: Icons.swap_horiz_outlined,
+    ),
+  ];
+
+  static const extinguisherTypes = <ExtinguisherTypeInfo>[
+    ExtinguisherTypeInfo(
+      name: 'Water Extinguisher',
+      bandLabel: 'RED BAND',
+      bandColor: Color(0xFFDC2626),
+      bestFor: 'Class A',
+      uses: 'Cools burning wood, paper, textiles, cardboard, and ordinary solid combustibles.',
+      limitations: 'Never use on electrical (Class C), flammable liquid (Class B), or grease (Class K) fires.',
+    ),
+    ExtinguisherTypeInfo(
+      name: 'Foam (AFFF) Extinguisher',
+      bandLabel: 'CREAM BAND',
+      bandColor: Color(0xFFE7D8B1),
+      bestFor: 'Class A & B',
+      uses: 'Smothers and cools solid combustibles and flammable liquid fires like petrol and paint.',
+      limitations: 'Not safe for live electrical equipment, combustible metals, or deep fat fryers.',
+    ),
+    ExtinguisherTypeInfo(
+      name: 'CO₂ Extinguisher',
+      bandLabel: 'BLACK BAND',
+      bandColor: Color(0xFF1E293B),
+      bestFor: 'Class B & C',
+      uses: 'Displaces oxygen cleanly with no residue — ideal for servers, offices, and electrical panels.',
+      limitations: 'Ineffective outdoors in wind; risk of re-ignition on Class A fires and cold-burn from the horn.',
+    ),
+    ExtinguisherTypeInfo(
+      name: 'Dry Powder (ABC)',
+      bandLabel: 'BLUE BAND',
+      bandColor: Color(0xFF2563EB),
+      bestFor: 'Class A, B & C',
+      uses: 'Multi-purpose agent that interrupts the chemical reaction across solids, liquids, and electrical fires.',
+      limitations: 'Reduces visibility indoors, leaves corrosive residue, and should not be used on cooking oils.',
+    ),
+    ExtinguisherTypeInfo(
+      name: 'Wet Chemical Extinguisher',
+      bandLabel: 'YELLOW BAND',
+      bandColor: Color(0xFFF59E0B),
+      bestFor: 'Class K / F',
+      uses: 'Forms a cooling soapy blanket over hot cooking oils and fats in kitchens to prevent re-ignition.',
+      limitations: 'Not recommended for live electrical fires or flammable gas/metal fires.',
     ),
   ];
 
