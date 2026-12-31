@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_theme.dart';
+import 'emergency_kit_screen.dart';
 
 class PreparednessGuideScreen extends StatelessWidget {
   const PreparednessGuideScreen({super.key});
@@ -100,6 +101,17 @@ class PreparednessGuideScreen extends StatelessWidget {
                   ),
                 ),
               ],
+            ),
+          ),
+          const SizedBox(height: 12),
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton.icon(
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const EmergencyKitScreen()),
+              ),
+              icon: const Icon(Icons.checklist_rounded),
+              label: const Text('Open Emergency Kit Checklist'),
             ),
           ),
           const SizedBox(height: 16),
