@@ -131,6 +131,55 @@ class GuideScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 14),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Essential Fire Safety Instructions',
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w800,
+                        ),
+                  ),
+                  const SizedBox(height: 10),
+                  const _InstructionRow(
+                    icon: Icons.check_circle_rounded,
+                    color: AppTheme.safeGreen,
+                    text: 'Install smoke alarms on every floor and test them once a month.',
+                  ),
+                  const _InstructionRow(
+                    icon: Icons.check_circle_rounded,
+                    color: AppTheme.safeGreen,
+                    text: 'Keep exits, hallways, and stairwells clear and unlocked at all times.',
+                  ),
+                  const _InstructionRow(
+                    icon: Icons.check_circle_rounded,
+                    color: AppTheme.safeGreen,
+                    text: 'Stay low under smoke and close doors behind you while evacuating.',
+                  ),
+                  const _InstructionRow(
+                    icon: Icons.check_circle_rounded,
+                    color: AppTheme.safeGreen,
+                    text: 'Evacuate first, then call 101 (Fire) or 112 (Emergency) from outside.',
+                  ),
+                  const Divider(height: 16),
+                  const _InstructionRow(
+                    icon: Icons.cancel_rounded,
+                    color: AppTheme.fireRed,
+                    text: 'Never pour water on electrical or cooking oil/grease fires.',
+                  ),
+                  const _InstructionRow(
+                    icon: Icons.cancel_rounded,
+                    color: AppTheme.fireRed,
+                    text: 'Never use elevators or re-enter a burning building.',
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 14),
           ...guides.map(
             (g) => Padding(
               padding: const EdgeInsets.only(bottom: 10),
@@ -160,6 +209,38 @@ class GuideScreen extends StatelessWidget {
                   ),
                 ),
               ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _InstructionRow extends StatelessWidget {
+  const _InstructionRow({
+    required this.icon,
+    required this.color,
+    required this.text,
+  });
+
+  final IconData icon;
+  final Color color;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, color: color, size: 18),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              text,
+              style: const TextStyle(fontSize: 13, height: 1.35),
             ),
           ),
         ],
