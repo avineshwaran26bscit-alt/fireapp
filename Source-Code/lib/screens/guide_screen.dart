@@ -8,6 +8,7 @@ import 'evacuation_guide_screen.dart';
 import 'extinguisher_parts_screen.dart';
 import 'fire_classes_screen.dart';
 import 'fire_hazards_screen.dart';
+import 'kitchen_safety_screen.dart';
 import 'learning_modules_screen.dart';
 import 'pass_method_screen.dart';
 import 'preparedness_guide_screen.dart';
@@ -55,6 +56,13 @@ class GuideScreen extends StatelessWidget {
         Icons.bolt_rounded,
         AppTheme.amber,
         const ElectricalSafetyScreen(),
+      ),
+      (
+        'Kitchen Fire Safety',
+        'Prevent grease fires and safely handle pan emergencies.',
+        Icons.soup_kitchen_rounded,
+        AppTheme.fireRed,
+        const KitchenSafetyScreen(),
       ),
       (
         'Precautions & Evacuation',
