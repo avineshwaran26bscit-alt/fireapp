@@ -4,6 +4,7 @@ import '../models/fire_wise_data.dart';
 import '../theme/app_theme.dart';
 import 'learning_modules_screen.dart';
 import 'profile_screen.dart';
+import 'progress_dashboard_screen.dart';
 import 'reminders_screen.dart';
 import 'video_learning_screen.dart';
 
@@ -311,6 +312,22 @@ class HomeScreen extends StatelessWidget {
             onTap: () => Navigator.of(context).push(
               MaterialPageRoute(
                 builder: (_) => const RemindersScreen(),
+              ),
+            ),
+          ),
+          const SizedBox(height: 10),
+          _ModuleTile(
+            icon: Icons.insights_rounded,
+            iconBg: AppTheme.darkNavy,
+            title: 'Progress Dashboard',
+            subtitle: 'View completed lessons, quiz results & checklists',
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => ProgressDashboardScreen(
+                  bestQuizScore: bestQuizScore,
+                  homeChecklistDone: completedChecklistCount,
+                  homeChecklistTotal: totalChecklistCount,
+                ),
               ),
             ),
           ),
