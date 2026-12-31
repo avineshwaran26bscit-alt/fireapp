@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../theme/app_theme.dart';
+import 'reminders_screen.dart';
 
 class CampaignScreen extends StatefulWidget {
   const CampaignScreen({super.key});
@@ -136,6 +137,45 @@ class _CampaignScreenState extends State<CampaignScreen> {
           ),
           const SizedBox(height: 18),
           Text(
+            'Awareness Posters',
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
+          ),
+          const SizedBox(height: 8),
+          SizedBox(
+            height: 170,
+            child: ListView(
+              scrollDirection: Axis.horizontal,
+              children: const [
+                _PosterCard(
+                  badge: 'POSTER 1',
+                  title: 'Test Alarms\nEvery Month',
+                  message: 'A working smoke alarm gives you critical seconds to escape.',
+                  color: AppTheme.fireRed,
+                  icon: Icons.sensors_rounded,
+                ),
+                SizedBox(width: 12),
+                _PosterCard(
+                  badge: 'POSTER 2',
+                  title: 'Remember\nP.A.S.S.',
+                  message: 'Pull • Aim Low • Squeeze • Sweep side to side.',
+                  color: AppTheme.darkNavy,
+                  icon: Icons.fire_extinguisher_rounded,
+                ),
+                SizedBox(width: 12),
+                _PosterCard(
+                  badge: 'POSTER 3',
+                  title: 'Call 101\nor 112',
+                  message: 'Evacuate first, then call for help from a safe distance.',
+                  color: AppTheme.fireRedDark,
+                  icon: Icons.phone_in_talk_rounded,
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 18),
+          Text(
             'Shareable Awareness Slogans',
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.w800,
@@ -195,6 +235,90 @@ class _CampaignScreenState extends State<CampaignScreen> {
                   subtitle: Text(act.$2),
                 ),
               ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton.icon(
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const RemindersScreen()),
+              ),
+              icon: const Icon(Icons.notifications_active_rounded),
+              label: const Text('Open Safety Reminders'),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _PosterCard extends StatelessWidget {
+  const _PosterCard({
+    required this.badge,
+    required this.title,
+    required this.message,
+    required this.color,
+    required this.icon,
+  });
+
+  final String badge;
+  final String title;
+  final String message;
+  final Color color;
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 220,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: color,
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                decoration: BoxDecoration(
+                  color: Colors.white24,
+                  borderRadius: BorderRadius.circular(999),
+                ),
+                child: Text(
+                  badge,
+                  style: const TextStyle(
+                    color: AppTheme.pureWhite,
+                    fontSize: 10,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
+              Icon(icon, color: AppTheme.pureWhite, size: 28),
+            ],
+          ),
+          const Spacer(),
+          Text(
+            title,
+            style: const TextStyle(
+              color: AppTheme.pureWhite,
+              fontSize: 18,
+              fontWeight: FontWeight.w900,
+              height: 1.15,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            message,
+            style: const TextStyle(
+              color: Colors.white70,
+              fontSize: 12,
+              height: 1.3,
             ),
           ),
         ],
