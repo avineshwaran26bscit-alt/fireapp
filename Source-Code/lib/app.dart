@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'core/app_locale.dart';
 import 'models/fire_wise_data.dart';
 import 'screens/emergency_screen.dart';
 import 'screens/extinguishers_screen.dart';
@@ -42,6 +43,7 @@ class _FireWiseAppState extends State<FireWiseApp> {
   }
 
   Future<void> _loadProgress() async {
+    await AppLocale.instance.load();
     final prefs = await SharedPreferences.getInstance();
     final savedChecklist = prefs.getStringList(_checklistKey) ?? const [];
     final savedBest = prefs.getInt(_bestScoreKey) ?? 0;
@@ -117,63 +119,71 @@ class _FireWiseAppState extends State<FireWiseApp> {
       ),
     ];
 
-    final Widget homeWidget = switch (_stage) {
-      _AuthStage.welcome => WelcomeScreen(
-          onGetStarted: () => setState(() => _stage = _AuthStage.login),
-        ),
-      _AuthStage.login => LoginScreen(
-          authService: _authService,
-          onAuthenticated: _onAuthenticated,
-          onGoToRegister: () => setState(() => _stage = _AuthStage.register),
-        ),
-      _AuthStage.register => RegisterScreen(
-          authService: _authService,
-          onAuthenticated: _onAuthenticated,
-          onGoToLogin: () => setState(() => _stage = _AuthStage.login),
-        ),
-      _AuthStage.authenticated => Scaffold(
-          body: IndexedStack(index: _selectedIndex, children: destinations),
-          bottomNavigationBar: NavigationBar(
-            selectedIndex: _selectedIndex,
-            onDestinationSelected: (index) => setState(() => _selectedIndex = index),
-            destinations: const [
-              NavigationDestination(
-                icon: Icon(Icons.home_outlined),
-                selectedIcon: Icon(Icons.home_rounded),
-                label: 'Home',
-              ),
-              NavigationDestination(
-                icon: Icon(Icons.fire_extinguisher_outlined),
-                selectedIcon: Icon(Icons.fire_extinguisher_rounded),
-                label: 'Extinguish',
-              ),
-              NavigationDestination(
-                icon: Icon(Icons.shield_outlined),
-                selectedIcon: Icon(Icons.shield_rounded),
-                label: 'Prevent',
-              ),
-              NavigationDestination(
-                icon: Icon(Icons.emergency_outlined),
-                selectedIcon: Icon(Icons.emergency_rounded),
-                label: 'Emergency',
-              ),
-              NavigationDestination(
-                icon: Icon(Icons.quiz_outlined),
-                selectedIcon: Icon(Icons.quiz_rounded),
-                label: 'Quiz',
-              ),
-            ],
-          ),
-        ),
-    };
+    final locale = AppLocale.instance;
 
-    return MaterialApp(
-      title: 'FireWise',
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.light,
-      darkTheme: AppTheme.dark,
-      themeMode: ThemeMode.system,
-      home: homeWidget,
+    return AnimatedBuilder(
+      animation: locale,
+      builder: (context, _) {
+        final Widget homeWidget = switch (_stage) {
+          _AuthStage.welcome => WelcomeScreen(
+              onGetStarted: () => setState(() => _stage = _AuthStage.login),
+            ),
+          _AuthStage.login => LoginScreen(
+              authService: _authService,
+              onAuthenticated: _onAuthenticated,
+              onGoToRegister: () => setState(() => _stage = _AuthStage.register),
+            ),
+          _AuthStage.register => RegisterScreen(
+              authService: _authService,
+              onAuthenticated: _onAuthenticated,
+              onGoToLogin: () => setState(() => _stage = _AuthStage.login),
+            ),
+          _AuthStage.authenticated => Scaffold(
+              body: IndexedStack(index: _selectedIndex, children: destinations),
+              bottomNavigationBar: NavigationBar(
+                selectedIndex: _selectedIndex,
+                onDestinationSelected: (index) =>
+                    setState(() => _selectedIndex = index),
+                destinations: [
+                  NavigationDestination(
+                    icon: const Icon(Icons.home_outlined),
+                    selectedIcon: const Icon(Icons.home_rounded),
+                    label: locale.tr('nav_home'),
+                  ),
+                  NavigationDestination(
+                    icon: const Icon(Icons.fire_extinguisher_outlined),
+                    selectedIcon: const Icon(Icons.fire_extinguisher_rounded),
+                    label: locale.tr('nav_extinguish'),
+                  ),
+                  NavigationDestination(
+                    icon: const Icon(Icons.shield_outlined),
+                    selectedIcon: const Icon(Icons.shield_rounded),
+                    label: locale.tr('nav_prevent'),
+                  ),
+                  NavigationDestination(
+                    icon: const Icon(Icons.emergency_outlined),
+                    selectedIcon: const Icon(Icons.emergency_rounded),
+                    label: locale.tr('nav_emergency'),
+                  ),
+                  NavigationDestination(
+                    icon: const Icon(Icons.quiz_outlined),
+                    selectedIcon: const Icon(Icons.quiz_rounded),
+                    label: locale.tr('nav_quiz'),
+                  ),
+                ],
+              ),
+            ),
+        };
+
+        return MaterialApp(
+          title: locale.tr('app_title'),
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.light,
+          darkTheme: AppTheme.dark,
+          themeMode: ThemeMode.system,
+          home: homeWidget,
+        );
+      },
     );
   }
 }

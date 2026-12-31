@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../core/app_locale.dart';
 import '../models/fire_wise_data.dart';
 import '../theme/app_theme.dart';
 import 'electrical_safety_screen.dart';
@@ -67,13 +68,13 @@ class HomeScreen extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 14),
-                    const Expanded(
+                    Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'FireWise Dashboard',
-                            style: TextStyle(
+                            AppLocale.instance.tr('dashboard_title'),
+                            style: const TextStyle(
                               color: AppTheme.pureWhite,
                               fontSize: 22,
                               fontWeight: FontWeight.w800,
@@ -81,8 +82,8 @@ class HomeScreen extends StatelessWidget {
                             ),
                           ),
                           Text(
-                            'Awareness • Guide • Tips • Quiz',
-                            style: TextStyle(
+                            AppLocale.instance.tr('dashboard_sub'),
+                            style: const TextStyle(
                               color: Colors.white70,
                               fontSize: 13,
                               fontWeight: FontWeight.w500,
@@ -90,6 +91,19 @@ class HomeScreen extends StatelessWidget {
                           ),
                         ],
                       ),
+                    ),
+                    ActionChip(
+                      backgroundColor: AppTheme.navyElevated,
+                      side: const BorderSide(color: Colors.white24),
+                      label: Text(
+                        AppLocale.instance.tr('lang_chip'),
+                        style: const TextStyle(
+                          color: AppTheme.pureWhite,
+                          fontWeight: FontWeight.w800,
+                          fontSize: 12,
+                        ),
+                      ),
+                      onPressed: () => AppLocale.instance.toggle(),
                     ),
                     IconButton(
                       tooltip: 'Profile',
