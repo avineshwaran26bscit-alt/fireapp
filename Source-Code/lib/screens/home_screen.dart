@@ -58,16 +58,16 @@ class HomeScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Fire Wise',
+                            'FireWise Dashboard',
                             style: TextStyle(
                               color: AppTheme.pureWhite,
-                              fontSize: 24,
+                              fontSize: 22,
                               fontWeight: FontWeight.w800,
                               letterSpacing: -0.3,
                             ),
                           ),
                           Text(
-                            'Prevent • Prepare • Respond',
+                            'Awareness • Guide • Tips • Quiz',
                             style: TextStyle(
                               color: Colors.white70,
                               fontSize: 13,
@@ -79,7 +79,7 @@ class HomeScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: 18),
+                const SizedBox(height: 16),
                 Container(
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
@@ -113,7 +113,7 @@ class HomeScreen extends StatelessWidget {
                   child: FilledButton.icon(
                     onPressed: () => onNavigate(3),
                     icon: const Icon(Icons.emergency_rounded),
-                    label: const Text('Open Emergency Playbook'),
+                    label: const Text('Open Emergency Tips'),
                   ),
                 ),
               ],
@@ -125,7 +125,7 @@ class HomeScreen extends StatelessWidget {
             children: [
               Expanded(
                 child: _StatCard(
-                  label: 'Safety Checklist',
+                  label: 'Safety Progress',
                   value: '$completedChecklistCount/$totalChecklistCount',
                   subtitle: '${(checklistProgress * 100).round()}% ready',
                   icon: Icons.checklist_rounded,
@@ -148,9 +148,70 @@ class HomeScreen extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 22),
+          const SizedBox(height: 20),
+          // 1. Fire Safety Awareness
           Text(
-            'Safety Modules',
+            'Fire Safety Awareness',
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
+          ),
+          const SizedBox(height: 8),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(8),
+                        decoration: BoxDecoration(
+                          color: AppTheme.fireRed.withValues(alpha: 0.12),
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: const Icon(
+                          Icons.campaign_rounded,
+                          color: AppTheme.fireRed,
+                          size: 22,
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      const Expanded(
+                        child: Text(
+                          'Know the Fire Triangle',
+                          style: TextStyle(
+                            fontWeight: FontWeight.w800,
+                            fontSize: 15,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  const Text(
+                    'A fire needs Heat, Fuel, and Oxygen. Removing any one of these three stops a fire immediately.',
+                    style: TextStyle(height: 1.4),
+                  ),
+                  const SizedBox(height: 10),
+                  const Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      _AwarenessTag(label: 'Heat', icon: Icons.whatshot_rounded),
+                      _AwarenessTag(label: 'Fuel', icon: Icons.local_gas_station_rounded),
+                      _AwarenessTag(label: 'Oxygen', icon: Icons.air_rounded),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 20),
+          // Quick Access Modules
+          Text(
+            'Explore Modules',
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.w800,
                 ),
@@ -159,33 +220,62 @@ class HomeScreen extends StatelessWidget {
           _ModuleTile(
             icon: Icons.fire_extinguisher_rounded,
             iconBg: AppTheme.fireRed,
-            title: 'Extinguishers & Fire Classes',
+            title: 'Fire Extinguisher Guide',
             subtitle: 'Master Class A–K fires and the P.A.S.S. technique',
             onTap: () => onNavigate(1),
           ),
           const SizedBox(height: 10),
           _ModuleTile(
-            icon: Icons.shield_rounded,
-            iconBg: AppTheme.darkNavy,
-            title: 'Fire Prevention',
-            subtitle: 'Home safety checklist and everyday hazard tips',
-            onTap: () => onNavigate(2),
+            icon: Icons.health_and_safety_rounded,
+            iconBg: AppTheme.fireRedDark,
+            title: 'Emergency Tips',
+            subtitle: 'R.A.C.E. protocol, Stop Drop & Roll, evacuation rules',
+            onTap: () => onNavigate(3),
           ),
           const SizedBox(height: 10),
           _ModuleTile(
-            icon: Icons.health_and_safety_rounded,
-            iconBg: AppTheme.fireRedDark,
-            title: 'Emergency Response',
-            subtitle: 'R.A.C.E. protocol, Stop Drop & Roll, evacuation rules',
-            onTap: () => onNavigate(3),
+            icon: Icons.shield_rounded,
+            iconBg: AppTheme.darkNavy,
+            title: 'Home Safety & Prevention',
+            subtitle: 'Interactive safety checklist and daily hazard prevention',
+            onTap: () => onNavigate(2),
           ),
           const SizedBox(height: 10),
           _ModuleTile(
             icon: Icons.school_rounded,
             iconBg: AppTheme.darkNavy,
             title: 'Fire Safety Quiz',
-            subtitle: '5 quick questions with instant explanations',
+            subtitle: 'Test your knowledge with 5 instant-feedback questions',
             onTap: () => onNavigate(4),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _AwarenessTag extends StatelessWidget {
+  const _AwarenessTag({required this.label, required this.icon});
+
+  final String label;
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        color: AppTheme.darkNavy.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(999),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 15, color: AppTheme.fireRed),
+          const SizedBox(width: 5),
+          Text(
+            label,
+            style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 12),
           ),
         ],
       ),
