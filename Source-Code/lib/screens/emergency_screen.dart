@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/fire_wise_data.dart';
 import '../theme/app_theme.dart';
+import 'emergency_contacts_screen.dart';
 import 'evacuation_guide_screen.dart';
 import 'preparedness_guide_screen.dart';
 
@@ -70,6 +71,19 @@ class EmergencyScreen extends StatelessWidget {
               ),
               icon: const Icon(Icons.inventory_2_outlined),
               label: const Text('Before a Fire: Preparedness Guide'),
+            ),
+          ),
+          const SizedBox(height: 8),
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton.icon(
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => const EmergencyContactsScreen(),
+                ),
+              ),
+              icon: const Icon(Icons.call_rounded),
+              label: const Text('Emergency Contacts (101 / 112)'),
             ),
           ),
           const SizedBox(height: 16),
