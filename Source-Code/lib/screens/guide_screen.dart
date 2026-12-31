@@ -8,6 +8,7 @@ import 'evacuation_guide_screen.dart';
 import 'extinguisher_parts_screen.dart';
 import 'fire_classes_screen.dart';
 import 'fire_hazards_screen.dart';
+import 'inspection_guide_screen.dart';
 import 'kitchen_safety_screen.dart';
 import 'learning_modules_screen.dart';
 import 'pass_method_screen.dart';
@@ -91,6 +92,13 @@ class GuideScreen extends StatelessWidget {
         Icons.fact_check_rounded,
         AppTheme.darkNavy,
         const SafetyInspectionScreen(),
+      ),
+      (
+        'Extinguisher Inspection Guide',
+        'How to check labels, pressure gauges, expiry dates & tags.',
+        Icons.speed_rounded,
+        AppTheme.safeGreen,
+        const InspectionGuideScreen(),
       ),
       (
         'Learning Modules (3 Levels)',
