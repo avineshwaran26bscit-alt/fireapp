@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/fire_wise_data.dart';
 import '../theme/app_theme.dart';
 import 'learning_modules_screen.dart';
+import 'reminders_screen.dart';
 import 'video_learning_screen.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -271,6 +272,18 @@ class HomeScreen extends StatelessWidget {
             onTap: () => Navigator.of(context).push(
               MaterialPageRoute(
                 builder: (_) => const VideoLearningScreen(),
+              ),
+            ),
+          ),
+          const SizedBox(height: 10),
+          _ModuleTile(
+            icon: Icons.notifications_active_rounded,
+            iconBg: AppTheme.fireRed,
+            title: 'Safety Reminders',
+            subtitle: 'Extinguisher inspections, alarms & preparedness alerts',
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => const RemindersScreen(),
               ),
             ),
           ),
