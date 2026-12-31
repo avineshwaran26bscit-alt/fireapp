@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/fire_wise_data.dart';
 import '../theme/app_theme.dart';
+import 'safety_inspection_screen.dart';
 
 class PreventionScreen extends StatefulWidget {
   const PreventionScreen({
@@ -96,6 +97,19 @@ class _PreventionScreenState extends State<PreventionScreen> {
                   ),
                 ],
               ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton.icon(
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => const SafetyInspectionScreen(),
+                ),
+              ),
+              icon: const Icon(Icons.fact_check_rounded),
+              label: const Text('Run Full Safety Inspection Checklist'),
             ),
           ),
           const SizedBox(height: 18),
