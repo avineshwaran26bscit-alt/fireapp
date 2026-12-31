@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/fire_wise_data.dart';
 import '../theme/app_theme.dart';
+import 'learning_modules_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({
@@ -247,6 +248,18 @@ class HomeScreen extends StatelessWidget {
             title: 'Fire Safety Quiz',
             subtitle: 'Test your knowledge with 10 instant-feedback questions',
             onTap: () => onNavigate(4),
+          ),
+          const SizedBox(height: 10),
+          _ModuleTile(
+            icon: Icons.auto_stories_rounded,
+            iconBg: AppTheme.fireRed,
+            title: 'Structured Learning Modules',
+            subtitle: 'Beginner, Intermediate & Advanced fire safety tracks',
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => const LearningModulesScreen(),
+              ),
+            ),
           ),
         ],
       ),
