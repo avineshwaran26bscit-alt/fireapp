@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/fire_wise_data.dart';
 import '../theme/app_theme.dart';
 import 'learning_modules_screen.dart';
+import 'video_learning_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({
@@ -258,6 +259,18 @@ class HomeScreen extends StatelessWidget {
             onTap: () => Navigator.of(context).push(
               MaterialPageRoute(
                 builder: (_) => const LearningModulesScreen(),
+              ),
+            ),
+          ),
+          const SizedBox(height: 10),
+          _ModuleTile(
+            icon: Icons.play_circle_fill_rounded,
+            iconBg: AppTheme.darkNavy,
+            title: 'Video Learning Library',
+            subtitle: 'Fire prevention & extinguisher safety video lessons',
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => const VideoLearningScreen(),
               ),
             ),
           ),
