@@ -4,6 +4,7 @@ import '../models/fire_wise_data.dart';
 import '../theme/app_theme.dart';
 import 'extinguisher_parts_screen.dart';
 import 'fire_classes_screen.dart';
+import 'pass_method_screen.dart';
 
 class ExtinguishersScreen extends StatefulWidget {
   const ExtinguishersScreen({super.key});
@@ -46,6 +47,17 @@ class _ExtinguishersScreenState extends State<ExtinguishersScreen> {
               ),
               icon: const Icon(Icons.architecture_rounded),
               label: const Text('View Labeled Extinguisher Parts Diagram'),
+            ),
+          ),
+          const SizedBox(height: 8),
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton.icon(
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const PassMethodScreen()),
+              ),
+              icon: const Icon(Icons.pan_tool_alt_rounded),
+              label: const Text('Illustrated P.A.S.S. Method Guide'),
             ),
           ),
           const SizedBox(height: 14),
