@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_theme.dart';
+import 'electrical_safety_screen.dart';
 import 'emergency_contacts_screen.dart';
 import 'emergency_kit_screen.dart';
 import 'evacuation_guide_screen.dart';
@@ -47,6 +48,13 @@ class GuideScreen extends StatelessWidget {
         Icons.warning_amber_rounded,
         AppTheme.fireRedDark,
         const FireHazardsScreen(),
+      ),
+      (
+        'Electrical Fire Prevention',
+        'Warning signs, outlet safety, and Class C response steps.',
+        Icons.bolt_rounded,
+        AppTheme.amber,
+        const ElectricalSafetyScreen(),
       ),
       (
         'Precautions & Evacuation',
