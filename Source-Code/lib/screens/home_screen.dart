@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/fire_wise_data.dart';
 import '../theme/app_theme.dart';
+import 'fire_hazards_screen.dart';
 import 'learning_modules_screen.dart';
 import 'profile_screen.dart';
 import 'progress_dashboard_screen.dart';
@@ -328,6 +329,18 @@ class HomeScreen extends StatelessWidget {
                   homeChecklistDone: completedChecklistCount,
                   homeChecklistTotal: totalChecklistCount,
                 ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 10),
+          _ModuleTile(
+            icon: Icons.warning_amber_rounded,
+            iconBg: AppTheme.fireRedDark,
+            title: 'Fire Hazard Awareness',
+            subtitle: 'Common fire risks, warning signs & prevention steps',
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => const FireHazardsScreen(),
               ),
             ),
           ),
