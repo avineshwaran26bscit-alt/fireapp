@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/fire_wise_data.dart';
 import '../theme/app_theme.dart';
+import 'electrical_safety_screen.dart';
 import 'fire_hazards_screen.dart';
 import 'guide_screen.dart';
 import 'learning_modules_screen.dart';
@@ -342,6 +343,18 @@ class HomeScreen extends StatelessWidget {
             onTap: () => Navigator.of(context).push(
               MaterialPageRoute(
                 builder: (_) => const FireHazardsScreen(),
+              ),
+            ),
+          ),
+          const SizedBox(height: 10),
+          _ModuleTile(
+            icon: Icons.bolt_rounded,
+            iconBg: AppTheme.amber,
+            title: 'Electrical Fire Safety',
+            subtitle: 'Outlet safety, warning signs & Class C precautions',
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => const ElectricalSafetyScreen(),
               ),
             ),
           ),
