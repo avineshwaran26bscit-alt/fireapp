@@ -162,9 +162,9 @@ class _QuizScreenState extends State<QuizScreen> {
                 trailingIcon = Icons.check_circle_rounded;
                 iconColor = AppTheme.safeGreen;
               } else if (isSelected) {
-                borderColor = AppTheme.seed;
+                borderColor = AppTheme.fireRed;
                 trailingIcon = Icons.cancel_rounded;
-                iconColor = AppTheme.seed;
+                iconColor = AppTheme.fireRed;
               }
             }
 

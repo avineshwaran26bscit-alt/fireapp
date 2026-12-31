@@ -19,13 +19,13 @@ class EmergencyScreen extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
           Card(
-            color: AppTheme.seed.withValues(alpha: 0.1),
+            color: AppTheme.fireRed.withValues(alpha: 0.1),
             child: const Padding(
               padding: EdgeInsets.all(16),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(Icons.phone_in_talk_outlined, color: AppTheme.seed, size: 28),
+                  Icon(Icons.phone_in_talk_outlined, color: AppTheme.fireRed, size: 28),
                   SizedBox(width: 12),
                   Expanded(
                     child: Column(

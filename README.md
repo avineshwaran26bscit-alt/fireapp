@@ -1,167 +1,88 @@
-# <App Name>
+# FireWise — Fire Safety & Emergency Preparedness App
 
-> **Chest No:** `<Chest Number>`  
-> **Platform:** Android (Flutter)  
-> **Latest Release:** `v1.0.0` — `apk/<AppName>.apk`  
-> **Status:** `<Completed / Prototype / In Progress>`
+**FireWise** is an offline-first Flutter mobile application designed to educate users about **fire extinguisher safety, fire prevention, hazard awareness, emergency preparedness, and calm safety response** — styled in a high-contrast **Red, White, and Dark Navy Blue** theme with **English (`EN`) and Tamil (`தமிழ்`)** language support.
 
 ---
 
-## Description
+## Features & Screens
 
-<!-- Write a clear, engaging 6–8 line description covering:
-  1. What the app is and the real-world problem it solves.
-  2. Who the target users are.
-  3. Core workflows (what a user can actually do end-to-end).
-  4. What makes the experience smooth, safe, or practical.
-  5. Whether it runs offline/locally or connects to a backend.
-  6. The overall design approach (e.g., accessible Material 3 UI). -->
-
-`<Line 1: Introduce the app and the problem it addresses.>`
-`<Line 2: Explain who the primary users are and how they benefit.>`
-`<Line 3: Describe the core end-to-end workflow.>`
-`<Line 4: Highlight key capabilities such as search, filtering, tracking, or alerts.>`
-`<Line 5: Explain data storage/persistence and offline support.>`
-`<Line 6: Mention the UI/UX design focus (accessibility, clarity, light/dark mode).>`
-`<Line 7: Note privacy, validation, or safety safeguards included.>`
-`<Line 8: Summarize the current scope (e.g., local demo vs. live multi-user backend).>`
-
----
-
-## Outcome
-
-<!-- Summarize the concrete results achieved by this application in 3–5 lines or bullets. -->
-
-- **User Impact:** `<How the app simplifies, speeds up, or improves the target task.>`
-- **Functional Deliverable:** `<Fully working Flutter prototype with X screens, local persistence, and release APK.>`
-- **Quality & Reliability:** `<Verified with flutter analyze, unit/widget tests, and device/emulator testing.>`
-
----
-
-## Technology Used
-
-| Category | Technology / Tool |
-|---|---|
-| **Framework & Language** | Flutter, Dart |
-| **UI & Design** | Material 3 (`ThemeData`, light/dark themes, responsive layout) |
-| **State Management** | `<e.g., Provider / Riverpod / ChangeNotifier>` |
-| **Local Storage / DB** | `<e.g., SQLite (sqflite) / SharedPreferences / Hive>` |
-| **Media & Device APIs** | `<e.g., image_picker, path_provider, notifications, location>` |
-| **Testing & Quality** | `flutter_test`, `flutter analyze` |
-| **Version Control** | Git, GitHub (`commit-progression-changelog-builder` workflow) |
+| Area | Screen | Description |
+|------|--------|-------------|
+| **Launch & Auth** | `WelcomeScreen` | FireWise logo, app description, feature chips, and **Get Started** button. |
+| | `LoginScreen` / `RegisterScreen` | Email/password forms with validation, show/hide password toggle, inline errors, and local authentication. |
+| **Dashboard** | `HomeScreen` | Dark-navy hero header, emergency banner, `EN / தமிழ்` toggle, profile button, live readiness stats, **Fire Triangle** awareness card, and quick links to all modules. |
+| **Extinguishers** | `ExtinguishersScreen` | Illustrated cards for **Water, Foam, CO₂, Dry Powder (ABC), and Wet Chemical** extinguishers with color bands, uses, limitations, and interactive **P.A.S.S.** walkthrough. |
+| | `FireClassesScreen` | Class **A–K** compatibility matrix (`DataTable`) and detailed class breakdowns. |
+| | `ExtinguisherPartsScreen` | Labeled vector diagram (`CustomPainter`) identifying all 7 main parts of an extinguisher. |
+| | `PassMethodScreen` | Illustrated **Pull, Aim, Squeeze, Sweep** guide with a prominent training & manufacturer instructions warning. |
+| | `InspectionGuideScreen` | How to check labels, pressure indicators, expiry/hydro-test dates, and maintenance records. |
+| **Prevention & Hazards** | `PreventionScreen` | Prevention tips by location (**Homes, Colleges, Offices, Public Places**) + persisted home safety checklist. |
+| | `FireHazardsScreen` | Filterable (`All / Homes / Public Places`) hazard cards with risk badges, warning signs, and prevention tips. |
+| | `ElectricalSafetyScreen` | Class C warning signs, outlet safety precautions, and electrical fire response steps. |
+| | `KitchenSafetyScreen` | Common kitchen hazards, Class K warning, 5-step pan fire response, and prevention tips. |
+| | `SafetyInspectionScreen` | Persisted checklist for fire alarms, emergency exits, extinguisher accessibility, and evacuation routes. |
+| **Emergency & Preparedness** | `EmergencyScreen` | 3-step fire action plan (**Raise the Alarm, Evacuate Safely, Contact Emergency Services**), R.A.C.E., Stop Drop & Roll, and evacuation rules. |
+| | `EvacuationGuideScreen` | When to evacuate immediately instead of fighting a fire + key safety precautions. |
+| | `PreparednessGuideScreen` | 5-part guide on what to prepare before a fire emergency. |
+| | `EmergencyKitScreen` | Persisted checklist for flashlight, water, first-aid, essential documents, whistle, masks, charger, contacts, and shoes. |
+| | `EmergencyContactsScreen` | India helplines (**101 Fire**, **112 National Emergency**, **108 Ambulance**, **100 Police**, **1070 Disaster Management**) with one-tap copy. |
+| **Learning & Tracking** | `LearningModulesScreen` | **Beginner, Intermediate, and Advanced** tracks with per-level progress bars. |
+| | `VideoLearningScreen` | Filterable video lesson cards with interactive key-takeaway preview sheets. |
+| | `QuizScreen` | **10-question** multiple-choice fire safety awareness quiz with automatic scoring and explanations. |
+| | `RemindersScreen` | Toggleable, customizable reminders for inspections, alarms, and drills. |
+| | `CampaignScreen` | **Be FireWise** pledge, horizontal awareness posters, copyable slogans, and community ideas. |
+| | `ProgressDashboardScreen` | Aggregated overall readiness across lessons, quiz results, and all 3 checklists. |
+| | `ProfileScreen` | User name, email, avatar initials, quiz score, learning progress, and **Sign Out**. |
+| | `GuideScreen` | Offline-first hub with essential Do's & Don'ts and quick links to every section. |
 
 ---
 
-## Key Features
+## Application Workflow
 
-- **<Feature 1 Name>:** `<1–2 line explanation of what it does and why it matters.>`
-- **<Feature 2 Name>:** `<1–2 line explanation.>`
-- **<Feature 3 Name>:** `<1–2 line explanation.>`
-- **<Feature 4 Name>:** `<1–2 line explanation.>`
-- **<Feature 5 Name>:** `<1–2 line explanation.>`
-- **<Feature 6 Name>:** `<1–2 line explanation.>`
-
----
-
-## Screenshots
-
-<!-- Replace or add screenshots saved inside assets/screenshots/ -->
-
-| App Shell | `<Screen 2>` | `<Screen 3>` |
-| :---: | :---: | :---: |
-| ![App Shell](assets/screenshots/01-app-shell.png) | `<!-- assets/screenshots/02-...png -->` | `<!-- assets/screenshots/03-...png -->` |
-
----
-
-## App Icon (Optional)
-
-To set a custom Android app icon:
-1. Upload a square PNG image to `assets/icon.png` (recommended `1024×1024`).
-2. Run inside `Source-Code/`:
-   ```bash
-   flutter pub get
-   dart run flutter_launcher_icons
-   ```
-3. Rebuild the app/APK.
-
-> **No image?** Just leave it — if `assets/icon.png` isn't added, the default Flutter icon stays as-is and nothing breaks.
-
----
-
-## Latest Release & APK
-
-- **Version:** `v1.0.0`
-- **Build Command:** `flutter build apk --release`
-- **APK File:** [`apk/`](apk/) → `apk/<AppName>.apk`
-- **Changelog Entry:** See the top section of [CHANGELOG.md](CHANGELOG.md) for the latest release notes and commit progression.
-
----
-
-## Project Structure
-
-```text
-.
-├── Source-Code/        # Flutter application (lib/, android/, web/, test/, pubspec.yaml)
-├── apk/                # Compiled release APK build output
-├── assets/
-│   └── screenshots/    # App screenshots embedded in README & documentation
-├── .agents/            # Commit progression changelog builder skill
-├── setup/              # Setup scripts (setup.ps1, setup.sh) & workflow instructions
-├── CHANGELOG.md        # Two-commit progression log & release history
-└── README.md           # Project overview & latest release documentation
+```mermaid
+flowchart LR
+    W["Welcome Screen"] --> L["Login / Register"]
+    L --> H["FireWise Dashboard"]
+    H --> E["Extinguishers & P.A.S.S."]
+    H --> P["Prevention & Checklists"]
+    H --> EM["Emergency & 101/112"]
+    H --> Q["10-Question Quiz"]
+    H --> G["Complete Guide & Campaign"]
+    H --> PR["Profile & Progress Dashboard"]
 ```
 
 ---
 
-## Getting Started (How to Run)
+## Technical Process & Architecture
 
-### Prerequisites
-- Flutter SDK (latest stable)
-- Android Studio / Android SDK & JDK (for Android builds)
-- Git
+- **Framework**: Flutter (Material 3) with `package:material_ui/material_ui.dart`
+- **State & Localization**:
+  - `AppLocale` (`lib/core/app_locale.dart`) — reactive `ChangeNotifier` providing persistent **English (`en`)** and **Tamil (`ta`)** switching.
+- **Persistence & Database**:
+  - `FireWiseDatabase` (`lib/services/firewise_database.dart`) — centralized per-user JSON document repository backed by `shared_preferences`, storing account credentials (`passwordHash`), quiz scores/history, completed lessons, and checklists.
+  - `AuthService` (`lib/services/auth_service.dart`) — local registration, login, session restoration, and logout.
+- **Custom Vector Illustrations**:
+  - Built with Flutter `CustomPainter` for crisp, asset-free rendering at every screen density (extinguisher cylinders, labeled parts diagram, and all 4 P.A.S.S. step illustrations).
+- **Offline-First Design**:
+  - All educational content, diagrams, helplines, and checklists are bundled locally and persisted on-device with zero internet dependency.
 
-### Run Locally
-```bash
-# 1. Clone the repository
-git clone <your-repo-url>
-cd <repo-folder>
+---
 
-# 2. Install Flutter dependencies
+## Build & Run on Android
+
+```powershell
 cd Source-Code
 flutter pub get
-
-# 3. Run the app
-flutter run
-```
-
-### Build Release APK
-```bash
-cd Source-Code
+flutter analyze
+flutter test
 flutter build apk --release
+Copy-Item build\app\outputs\flutter-apk\app-release.apk ..\apk\firewise-1.0.0.apk
 ```
-Copy the generated APK from `Source-Code/build/app/outputs/flutter-apk/app-release.apk` into `apk/<AppName>.apk`.
 
----
+Install on a connected Android device:
 
-## Testing & Verification
+```powershell
+adb install -r ..\apk\firewise-1.0.0.apk
+```
 
-| Check | Command | Result |
-|---|---|---|
-| Static Analysis | `flutter analyze` | `<PASS / Notes>` |
-| Unit & Widget Tests | `flutter test` | `<PASS / X tests passed>` |
-| Release Build | `flutter build apk --release` | `<PASS / File size>` |
-| Device / Emulator Test | `flutter run` | `<Device model & notes>` |
-
----
-
-## Limitations & Future Scope
-
-- **Current Limitations:** `<e.g., Local demo data only; no live cloud backend or push notifications yet.>`
-- **Future Enhancements:** `<e.g., Cloud sync, authentication, real-time notifications, analytics.>`
-
----
-
-## Changelog
-
-Every milestone is tracked using a two-commit progression workflow.  
-View the full history in [CHANGELOG.md](CHANGELOG.md).
+> **Note:** For production store releases, configure a release signing keystore and migrate local authentication/storage to a dedicated backend (e.g. Firebase Auth / Supabase).
