@@ -7,6 +7,7 @@ import 'screens/extinguishers_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/prevention_screen.dart';
 import 'screens/quiz_screen.dart';
+import 'screens/welcome_screen.dart';
 import 'theme/app_theme.dart';
 
 class FireWiseApp extends StatefulWidget {
@@ -20,6 +21,7 @@ class _FireWiseAppState extends State<FireWiseApp> {
   static const _checklistKey = 'fire_wise_checklist';
   static const _bestScoreKey = 'fire_wise_best_score';
 
+  bool _showWelcome = true;
   int _selectedIndex = 0;
   Set<String> _checkedIds = {};
   int _bestQuizScore = 0;
@@ -85,8 +87,12 @@ class _FireWiseAppState extends State<FireWiseApp> {
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: ThemeMode.system,
-      home: Scaffold(
-        body: IndexedStack(index: _selectedIndex, children: destinations),
+      home: _showWelcome
+          ? WelcomeScreen(
+              onGetStarted: () => setState(() => _showWelcome = false),
+            )
+          : Scaffold(
+              body: IndexedStack(index: _selectedIndex, children: destinations),
         bottomNavigationBar: NavigationBar(
           selectedIndex: _selectedIndex,
           onDestinationSelected: (index) => setState(() => _selectedIndex = index),
