@@ -73,6 +73,40 @@ class EmergencyScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 16),
+          Text(
+            'When a Fire Occurs: Step-by-Step',
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
+          ),
+          const SizedBox(height: 8),
+          const _ActionStepCard(
+            number: '1',
+            title: 'Raise the Alarm',
+            description:
+                'Shout "FIRE!" to alert everyone nearby and activate the nearest fire alarm pull station immediately.',
+            icon: Icons.campaign_rounded,
+            color: AppTheme.fireRed,
+          ),
+          const SizedBox(height: 8),
+          const _ActionStepCard(
+            number: '2',
+            title: 'Evacuate Safely',
+            description:
+                'Leave via the nearest clear exit using stairs (never elevators). Stay low under smoke, close doors behind you, and head to the outdoor assembly point.',
+            icon: Icons.directions_run_rounded,
+            color: AppTheme.darkNavy,
+          ),
+          const SizedBox(height: 8),
+          const _ActionStepCard(
+            number: '3',
+            title: 'Contact Emergency Services',
+            description:
+                'Once outside and safe, call 911 / 112 / 101. Give your exact address, what is burning, and whether anyone is still inside. Stay on the line until told to hang up.',
+            icon: Icons.phone_in_talk_rounded,
+            color: AppTheme.fireRedDark,
+          ),
+          const SizedBox(height: 18),
           ...FireWiseData.emergencyProtocols.map(
             (protocol) => Padding(
               padding: const EdgeInsets.only(bottom: 12),
@@ -153,6 +187,72 @@ class EmergencyScreen extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _ActionStepCard extends StatelessWidget {
+  const _ActionStepCard({
+    required this.number,
+    required this.title,
+    required this.description,
+    required this.icon,
+    required this.color,
+  });
+
+  final String number;
+  final String title;
+  final String description;
+  final IconData icon;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            CircleAvatar(
+              backgroundColor: color,
+              foregroundColor: AppTheme.pureWhite,
+              child: Text(
+                number,
+                style: const TextStyle(fontWeight: FontWeight.w900),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Icon(icon, size: 18, color: color),
+                      const SizedBox(width: 6),
+                      Expanded(
+                        child: Text(
+                          title,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w800,
+                            fontSize: 14.5,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    description,
+                    style: const TextStyle(fontSize: 13, height: 1.38),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
