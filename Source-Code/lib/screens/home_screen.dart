@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/fire_wise_data.dart';
 import '../theme/app_theme.dart';
 import 'fire_hazards_screen.dart';
+import 'guide_screen.dart';
 import 'learning_modules_screen.dart';
 import 'profile_screen.dart';
 import 'progress_dashboard_screen.dart';
@@ -341,6 +342,18 @@ class HomeScreen extends StatelessWidget {
             onTap: () => Navigator.of(context).push(
               MaterialPageRoute(
                 builder: (_) => const FireHazardsScreen(),
+              ),
+            ),
+          ),
+          const SizedBox(height: 10),
+          _ModuleTile(
+            icon: Icons.menu_book_rounded,
+            iconBg: AppTheme.darkNavy,
+            title: 'Complete FireWise Guide',
+            subtitle: 'All guides, diagrams, checklists & contacts in one place',
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => const GuideScreen(),
               ),
             ),
           ),

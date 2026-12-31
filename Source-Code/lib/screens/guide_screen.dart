@@ -1,13 +1,169 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/app_theme.dart';
+import 'emergency_contacts_screen.dart';
+import 'emergency_kit_screen.dart';
+import 'evacuation_guide_screen.dart';
+import 'extinguisher_parts_screen.dart';
+import 'fire_classes_screen.dart';
+import 'fire_hazards_screen.dart';
+import 'learning_modules_screen.dart';
+import 'pass_method_screen.dart';
+import 'preparedness_guide_screen.dart';
+import 'reminders_screen.dart';
+import 'safety_inspection_screen.dart';
+import 'video_learning_screen.dart';
+
 class GuideScreen extends StatelessWidget {
   const GuideScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final guides = <(String, String, IconData, Color, Widget)>[
+      (
+        'Fire Classes & Compatibility',
+        'Learn Classes A–K and which extinguisher is safe for each.',
+        Icons.table_chart_outlined,
+        AppTheme.darkNavy,
+        const FireClassesScreen(),
+      ),
+      (
+        'Extinguisher Parts Diagram',
+        'Labeled diagram of levers, pin, gauge, hose, and tank.',
+        Icons.architecture_rounded,
+        AppTheme.fireRed,
+        const ExtinguisherPartsScreen(),
+      ),
+      (
+        'P.A.S.S. Method Guide',
+        'Illustrated Pull, Aim, Squeeze, and Sweep steps with safety warning.',
+        Icons.pan_tool_alt_rounded,
+        AppTheme.darkNavy,
+        const PassMethodScreen(),
+      ),
+      (
+        'Fire Hazard Awareness',
+        'Identify common fire risks in homes and public places.',
+        Icons.warning_amber_rounded,
+        AppTheme.fireRedDark,
+        const FireHazardsScreen(),
+      ),
+      (
+        'Precautions & Evacuation',
+        'Know when to evacuate immediately instead of fighting a fire.',
+        Icons.directions_run_rounded,
+        AppTheme.fireRed,
+        const EvacuationGuideScreen(),
+      ),
+      (
+        'Emergency Preparedness Guide',
+        'Escape plans, go-bag kits, contacts, and smoke alarms.',
+        Icons.shield_rounded,
+        AppTheme.darkNavy,
+        const PreparednessGuideScreen(),
+      ),
+      (
+        'Emergency Kit Checklist',
+        'Pack flashlight, water, first-aid supplies, and essential docs.',
+        Icons.medical_services_rounded,
+        AppTheme.safeGreen,
+        const EmergencyKitScreen(),
+      ),
+      (
+        'Safety Inspection Checklist',
+        'Check fire alarms, exits, extinguisher access, and routes.',
+        Icons.fact_check_rounded,
+        AppTheme.darkNavy,
+        const SafetyInspectionScreen(),
+      ),
+      (
+        'Learning Modules (3 Levels)',
+        'Beginner, Intermediate, and Advanced fire safety lessons.',
+        Icons.auto_stories_rounded,
+        AppTheme.fireRed,
+        const LearningModulesScreen(),
+      ),
+      (
+        'Video Learning Library',
+        'Fire prevention and extinguisher safety video lessons.',
+        Icons.play_circle_fill_rounded,
+        AppTheme.darkNavy,
+        const VideoLearningScreen(),
+      ),
+      (
+        'Emergency Contacts (India)',
+        'Quick access to Fire (101), National (112), Ambulance (108), and Police (100).',
+        Icons.call_rounded,
+        AppTheme.fireRed,
+        const EmergencyContactsScreen(),
+      ),
+      (
+        'Safety Reminders',
+        'Manage recurring reminders for inspections, alarms, and drills.',
+        Icons.notifications_active_rounded,
+        AppTheme.darkNavy,
+        const RemindersScreen(),
+      ),
+    ];
+
     return Scaffold(
-      appBar: AppBar(title: const Text('Water guide')),
-      body: const Center(child: Text('Harvesting tips')),
+      appBar: AppBar(title: const Text('FireWise Complete Guide')),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+        children: [
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: AppTheme.darkNavy,
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: const Row(
+              children: [
+                Icon(Icons.menu_book_rounded, color: AppTheme.fireRed, size: 30),
+                SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    'All FireWise educational guides, diagrams, checklists, and emergency resources in one place.',
+                    style: TextStyle(color: AppTheme.pureWhite, height: 1.35),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 14),
+          ...guides.map(
+            (g) => Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: Card(
+                clipBehavior: Clip.antiAlias,
+                child: ListTile(
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 6,
+                  ),
+                  leading: Container(
+                    padding: const EdgeInsets.all(9),
+                    decoration: BoxDecoration(
+                      color: g.$4,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Icon(g.$3, color: AppTheme.pureWhite, size: 22),
+                  ),
+                  title: Text(
+                    g.$1,
+                    style: const TextStyle(fontWeight: FontWeight.w800),
+                  ),
+                  subtitle: Text(g.$2),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => g.$5),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
