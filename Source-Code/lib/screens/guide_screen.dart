@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_theme.dart';
+import 'campaign_screen.dart';
 import 'electrical_safety_screen.dart';
 import 'emergency_contacts_screen.dart';
 import 'emergency_kit_screen.dart';
@@ -127,6 +128,13 @@ class GuideScreen extends StatelessWidget {
         Icons.notifications_active_rounded,
         AppTheme.darkNavy,
         const RemindersScreen(),
+      ),
+      (
+        'Awareness Campaign',
+        'Take the FireWise pledge and share community safety slogans.',
+        Icons.campaign_rounded,
+        AppTheme.fireRed,
+        const CampaignScreen(),
       ),
     ];
 

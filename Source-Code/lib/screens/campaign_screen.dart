@@ -1,0 +1,204 @@
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../theme/app_theme.dart';
+
+class CampaignScreen extends StatefulWidget {
+  const CampaignScreen({super.key});
+
+  @override
+  State<CampaignScreen> createState() => _CampaignScreenState();
+}
+
+class _CampaignScreenState extends State<CampaignScreen> {
+  static const _pledgeKey = 'fire_wise_campaign_pledge';
+  bool _pledged = false;
+
+  static const _slogans = <String>[
+    'Don’t wait for smoke — test your alarms today!',
+    'Know your exits before you need them.',
+    'Never pour water on grease or electrical fires.',
+    'Stay low, go fast, call 101 or 112 once safe.',
+  ];
+
+  static const _activities = <(String, String, IconData)>[
+    (
+      'Host a 10-Minute Safety Talk',
+      'Share the Fire Triangle, P.A.S.S. steps, and emergency numbers with family, students, or coworkers.',
+      Icons.record_voice_over_rounded,
+    ),
+    (
+      'Organize an Extinguisher Check Day',
+      'Walk through your home, college, or office and verify every pressure gauge is in the green zone.',
+      Icons.fire_extinguisher_rounded,
+    ),
+    (
+      'Run a Practice Evacuation Drill',
+      'Practice leaving via two different exits and meeting at your designated outdoor assembly point.',
+      Icons.directions_run_rounded,
+    ),
+    (
+      'Post Emergency Numbers Clearly',
+      'Display 101 (Fire) and 112 (National Emergency) near kitchens, labs, corridors, and reception desks.',
+      Icons.phone_in_talk_rounded,
+    ),
+  ];
+
+  @override
+  void initState() {
+    super.initState();
+    _loadPledge();
+  }
+
+  Future<void> _loadPledge() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (!mounted) return;
+    setState(() => _pledged = prefs.getBool(_pledgeKey) ?? false);
+  }
+
+  Future<void> _togglePledge() async {
+    final next = !_pledged;
+    setState(() => _pledged = next);
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_pledgeKey, next);
+  }
+
+  void _copySlogan(String slogan) {
+    Clipboard.setData(ClipboardData(text: slogan));
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Campaign slogan copied to clipboard!'),
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Awareness Campaign')),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+        children: [
+          Container(
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              color: AppTheme.darkNavy,
+              borderRadius: BorderRadius.circular(24),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Row(
+                  children: [
+                    Icon(Icons.campaign_rounded,
+                        color: AppTheme.fireRed, size: 34),
+                    SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        'Be FireWise Campaign',
+                        style: TextStyle(
+                          color: AppTheme.pureWhite,
+                          fontSize: 20,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                const Text(
+                  'Spread practical fire safety knowledge in your home, college, office, and community. Every small habit saves lives.',
+                  style: TextStyle(color: Colors.white70, height: 1.38),
+                ),
+                const SizedBox(height: 14),
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton.icon(
+                    onPressed: _togglePledge,
+                    style: FilledButton.styleFrom(
+                      backgroundColor:
+                          _pledged ? AppTheme.safeGreen : AppTheme.fireRed,
+                    ),
+                    icon: Icon(
+                      _pledged ? Icons.verified_rounded : Icons.volunteer_activism_rounded,
+                    ),
+                    label: Text(
+                      _pledged
+                          ? 'FireWise Safety Pledge Taken!'
+                          : 'Take the FireWise Safety Pledge',
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 18),
+          Text(
+            'Shareable Awareness Slogans',
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
+          ),
+          const SizedBox(height: 8),
+          ..._slogans.map(
+            (slogan) => Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Card(
+                child: ListTile(
+                  leading: const Icon(
+                    Icons.format_quote_rounded,
+                    color: AppTheme.fireRed,
+                  ),
+                  title: Text(
+                    slogan,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w700,
+                      fontSize: 13.5,
+                    ),
+                  ),
+                  trailing: IconButton(
+                    tooltip: 'Copy slogan',
+                    onPressed: () => _copySlogan(slogan),
+                    icon: const Icon(Icons.copy_rounded, size: 20),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 14),
+          Text(
+            'Community Campaign Ideas',
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
+          ),
+          const SizedBox(height: 8),
+          ..._activities.map(
+            (act) => Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: Card(
+                child: ListTile(
+                  leading: Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: AppTheme.darkNavy,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Icon(act.$3, color: AppTheme.pureWhite, size: 22),
+                  ),
+                  title: Text(
+                    act.$1,
+                    style: const TextStyle(fontWeight: FontWeight.w800),
+                  ),
+                  subtitle: Text(act.$2),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
