@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/fire_wise_data.dart';
 import '../theme/app_theme.dart';
 import 'evacuation_guide_screen.dart';
+import 'preparedness_guide_screen.dart';
 
 class EmergencyScreen extends StatelessWidget {
   const EmergencyScreen({super.key});
@@ -56,6 +57,19 @@ class EmergencyScreen extends StatelessWidget {
               ),
               icon: const Icon(Icons.directions_run_rounded),
               label: const Text('When to Evacuate & Precautions'),
+            ),
+          ),
+          const SizedBox(height: 8),
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton.icon(
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => const PreparednessGuideScreen(),
+                ),
+              ),
+              icon: const Icon(Icons.inventory_2_outlined),
+              label: const Text('Before a Fire: Preparedness Guide'),
             ),
           ),
           const SizedBox(height: 16),
