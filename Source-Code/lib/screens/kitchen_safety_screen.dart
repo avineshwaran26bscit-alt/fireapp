@@ -73,6 +73,31 @@ class KitchenSafetyScreen extends StatelessWidget {
           ),
           const SizedBox(height: 18),
           Text(
+            'Common Kitchen Fire Hazards',
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
+          ),
+          const SizedBox(height: 8),
+          const _KitchenHazardCard(
+            title: 'Overheated Cooking Oil',
+            detail: 'Oil can auto-ignite if left unattended on high flame.',
+            icon: Icons.local_fire_department_rounded,
+          ),
+          const SizedBox(height: 8),
+          const _KitchenHazardCard(
+            title: 'LPG Gas Cylinder Leaks',
+            detail: 'Worn rubber tubes or loose regulators release explosive gas.',
+            icon: Icons.propane_tank_rounded,
+          ),
+          const SizedBox(height: 8),
+          const _KitchenHazardCard(
+            title: 'Grease Buildup & Loose Clutter',
+            detail: 'Oily exhaust hoods, dish towels, and paper bags catch fire quickly.',
+            icon: Icons.warning_amber_rounded,
+          ),
+          const SizedBox(height: 16),
+          Text(
             'If a Pan Catches Fire',
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.w800,
@@ -172,6 +197,36 @@ class KitchenSafetyScreen extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _KitchenHazardCard extends StatelessWidget {
+  const _KitchenHazardCard({
+    required this.title,
+    required this.detail,
+    required this.icon,
+  });
+
+  final String title;
+  final String detail;
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: ListTile(
+        leading: Container(
+          padding: const EdgeInsets.all(8),
+          decoration: BoxDecoration(
+            color: AppTheme.fireRed.withValues(alpha: 0.12),
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Icon(icon, color: AppTheme.fireRed, size: 22),
+        ),
+        title: Text(title, style: const TextStyle(fontWeight: FontWeight.w800)),
+        subtitle: Text(detail),
       ),
     );
   }
